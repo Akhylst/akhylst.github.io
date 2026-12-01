@@ -101,6 +101,13 @@ button { font: 700 1rem var(--f); border: 0; border-radius: 14px; min-height: 48
     <span class="st" aria-hidden="true" style="--b:1.7rem;--r:-12deg;bottom:-14px;left:-8px">🐱</span>
   </a>
 
+  <a class="oyun" href="/brawler-kim/">
+    <img src="/brawler-kim/ikon-192.png" alt="" width="72" height="72">
+    <div><h2>Brawler Kim?</h2><p>Gizli brawler'ı ipuçlarıyla bul · Günün Brawler'ı, Sınırsız</p><ul class="cipler" id="bkCip"></ul></div>
+    <span class="ok" aria-hidden="true">→</span>
+    <span class="st" aria-hidden="true" style="--b:1.7rem;--r:12deg;top:-14px;right:-8px">⭐</span>
+  </a>
+
   <section class="kur" id="kur">
     <button type="button" id="kurDug" hidden>📲 Ana ekrana ekle</button>
     <p><b>Ana ekrana ekle:</b> iPhone'da Safari'de Paylaş ⬆ → "Ana Ekrana Ekle"; Android'de Chrome'da ⋮ → "Ana ekrana ekle". Uygulama gibi açılır, internet yokken de açılır (şarkı çalan modlar ve karşılıklı oyun internet ister).</p>
@@ -129,10 +136,15 @@ const gunBitti = g && g.tarih === bugun && Array.isArray(g.s) && g.s.length >= 5
 cipler("htCip", [...(r.tur ? [["", `⚖️ ${SAYI.format(r.tur)} tur`]] : []), ...(r.tam ? [["", `🎯 ${SAYI.format(r.tam)} tam isabet`]] : []),
   gunBitti ? ["", "📅 Günün turu ✓"] : ["davet", "📅 Günün turu seni bekliyor"]]);
 ilerleme("htAlbum", "📚 Hayvan albümü", Object.keys(oku("ht-album") || {}).length, +oku("ht-toplam") || 0);
-// Bugün: en çok iki davet (günün turu > Hız rekoru > albüm); dokununca oyunun modu ayarlanır (ht-mod düz yazı, in-mod JSON), sonra açılır
+// Brawler Kim?: bk-istat.sonGun yalnız günlük brawler bulununca yazılır (oyunla aynı gün no, Türkiye saati)
+const bk = oku("bk-istat") || {}, bkGun = Math.floor((Date.now() + 3 * 3600e3) / 864e5), bkBitti = bk.sonGun === bkGun;
+cipler("bkCip", [...(bk.oyun ? [["", `⭐ ${SAYI.format(bk.oyun)} brawler`]] : []), ...(bk.seri && bk.sonGun >= bkGun - 1 ? [["", `🔥 ${bk.seri} gün seri`]] : []),
+  bkBitti ? ["", "📅 Günün brawler'ı ✓"] : ["davet", "📅 Günün brawler'ı seni bekliyor"]]);
+// Bugün: en çok iki davet (günün turu > günün brawler'ı > Hız rekoru > albüm); dokununca oyunun modu ayarlanır (ht-mod düz yazı, in-mod JSON), sonra açılır
 {
   const L = [];
   if (!gunBitti) L.push(["📅", "Hayvan Terazisi'nde günün turu seni bekliyor", "/hayvan-terazisi/", "ht-mod", "gun"]);
+  if (!bkBitti) L.push(["⭐", "Günün brawler'ı seni bekliyor", "/brawler-kim/", "bk-mod", '"gunluk"']);
   L.push(hiz ? ["⏱", `Hız rekorun ${hiz} — kırabilir misin?`, "/ilk-notada/", "in-mod", '"hiz"'] : ["⏱", "60 saniyede kaç şarkı bilirsin? Hız'ı dene", "/ilk-notada/", "in-mod", '"hiz"']);
   const toplam = +oku("in-toplam") || 0;
   if (toplam && inAlbum < toplam) L.push(["🗂", `Albümünde ${toplam - inAlbum} boş yer var`, "/ilk-notada/", "", ""]);

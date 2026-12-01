@@ -1,6 +1,6 @@
-"""Üç sitenin ana ekran simgeleri (PWA): İlk Notada (plak), Hayvan Terazisi (pirinç terazi), Bizim Oyunlar (kalp).
+"""Sitelerin ana ekran simgeleri (PWA): İlk Notada (plak), Hayvan Terazisi (pirinç terazi), Bizim Oyunlar (kalp), Brawler Kim? (soru).
 Her biri 1024 px'te çizilip küçültülür (yumuşak kenar); içerik ortadaki %62'de (Android'in yuvarlak/maskeli kırpması kesmesin).
-Çıktı: ikon-512.png, ikon-192.png, ikon-180.png (iPhone) → ../sarki_oyunu/web, ../hayvan_terazisi/web, bu klasör.
+Çıktı: ikon-512.png, ikon-192.png, ikon-180.png (iPhone) → ../sarki_oyunu/web, ../hayvan_terazisi/web, bu klasör, ../brawl_oyunu/web.
 Kullanım: python -I ikon.py"""
 import math
 import os
@@ -70,7 +70,24 @@ def kalp():
     return img
 
 
+def soru():  # Brawler Kim?: mavi zemin, siyah çerçeveli sarı rozet, kalın "?"
+    from PIL import ImageFont
+    img = Image.new("RGB", (S, S))
+    d = ImageDraw.Draw(img)
+    a, b = (58, 91, 217), (15, 22, 64)
+    for y in range(S):
+        t = y / S
+        d.line([(0, y), (S, y)], fill=tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3)))
+    r = 0.31 * S
+    d.rounded_rectangle((S/2 - r, S/2 - r + 24, S/2 + r, S/2 + r + 24), 90, fill="#000000")
+    d.rounded_rectangle((S/2 - r, S/2 - r, S/2 + r, S/2 + r), 90, fill="#ffcf26", outline="#000000", width=26)
+    f = ImageFont.truetype("C:/Windows/Fonts/ariblk.ttf", 470)
+    d.text((S/2, S/2 + 10), "?", font=f, fill="#ffffff", anchor="mm", stroke_width=26, stroke_fill="#000000")
+    return img
+
+
 if __name__ == "__main__":
     kaydet(plak(), os.path.join(K, "..", "sarki_oyunu", "web"))
     kaydet(terazi(), os.path.join(K, "..", "hayvan_terazisi", "web"))
     kaydet(kalp(), K)
+    kaydet(soru(), os.path.join(K, "..", "brawl_oyunu", "web"))
