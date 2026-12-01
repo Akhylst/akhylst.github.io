@@ -1,6 +1,6 @@
-"""Sitelerin ana ekran simgeleri (PWA): İlk Notada (plak), Hayvan Terazisi (pirinç terazi), Bizim Oyunlar (kalp), Brawler Kim? (soru).
+"""Sitelerin ana ekran simgeleri (PWA): İlk Notada (plak), Hayvan Terazisi (pirinç terazi), Bizim Oyunlar (kalp), Brawler Kim? (soru), Kim Daha Yakın? (hedef).
 Her biri 1024 px'te çizilip küçültülür (yumuşak kenar); içerik ortadaki %62'de (Android'in yuvarlak/maskeli kırpması kesmesin).
-Çıktı: ikon-512.png, ikon-192.png, ikon-180.png (iPhone) → ../sarki_oyunu/web, ../hayvan_terazisi/web, bu klasör, ../brawl_oyunu/web.
+Çıktı: ikon-512.png, ikon-192.png, ikon-180.png (iPhone) → ../sarki_oyunu/web, ../hayvan_terazisi/web, bu klasör, ../brawl_oyunu/web, ../yakin_oyunu/web.
 Kullanım: python -I ikon.py"""
 import math
 import os
@@ -86,8 +86,22 @@ def soru():  # Brawler Kim?: mavi zemin, siyah çerçeveli sarı rozet, kalın "
     return img
 
 
+def hedef():  # Kim Daha Yakın?: deniz zemini, kum/turuncu halkalı hedef tahtası
+    img = Image.new("RGB", (S, S))
+    d = ImageDraw.Draw(img)
+    a, b = (31, 111, 134), (11, 42, 58)
+    for y in range(S):
+        t = y / S
+        d.line([(0, y), (S, y)], fill=tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3)))
+    for k, renk in enumerate(["#f6e7c8", "#ff7a1a", "#f6e7c8", "#ff7a1a"]):
+        daire(d, S / 2, S / 2, 0.31 * S * (1 - k * 0.24), renk)
+    daire(d, S / 2, S / 2, 0.05 * S, "#2a1d10")
+    return img
+
+
 if __name__ == "__main__":
     kaydet(plak(), os.path.join(K, "..", "sarki_oyunu", "web"))
     kaydet(terazi(), os.path.join(K, "..", "hayvan_terazisi", "web"))
     kaydet(kalp(), K)
     kaydet(soru(), os.path.join(K, "..", "brawl_oyunu", "web"))
+    kaydet(hedef(), os.path.join(K, "..", "yakin_oyunu", "web"))
