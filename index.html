@@ -103,7 +103,7 @@ button { font: 700 1rem var(--f); border: 0; border-radius: 14px; min-height: 48
 
   <a class="oyun" href="/brawler-kim/">
     <img src="/brawler-kim/ikon-192.png" alt="" width="72" height="72">
-    <div><h2>Brawler Kim?</h2><p>Gizli brawler'ı ipuçlarıyla bul · Günün Brawler'ı, Sınırsız</p><ul class="cipler" id="bkCip"></ul></div>
+    <div><h2>Brawler Kim?</h2><p>Gizli brawler'ı ipuçlarıyla bul · Günün Brawler'ı, Sınırsız, Zor</p><ul class="cipler" id="bkCip"></ul><div class="ilerleme" id="bkAlbum" hidden></div></div>
     <span class="ok" aria-hidden="true">→</span>
     <span class="st" aria-hidden="true" style="--b:1.7rem;--r:12deg;top:-14px;right:-8px">⭐</span>
   </a>
@@ -140,6 +140,7 @@ ilerleme("htAlbum", "📚 Hayvan albümü", Object.keys(oku("ht-album") || {}).l
 const bk = oku("bk-istat") || {}, bkGun = Math.floor((Date.now() + 3 * 3600e3) / 864e5), bkBitti = bk.sonGun === bkGun;
 cipler("bkCip", [...(bk.oyun ? [["", `⭐ ${SAYI.format(bk.oyun)} brawler`]] : []), ...(bk.seri && bk.sonGun >= bkGun - 1 ? [["", `🔥 ${bk.seri} gün seri`]] : []),
   bkBitti ? ["", "📅 Günün brawler'ı ✓"] : ["davet", "📅 Günün brawler'ı seni bekliyor"]]);
+ilerleme("bkAlbum", "🗂 Koleksiyon", Object.keys(oku("bk-album") || {}).length, +oku("bk-toplam") || 0);
 // Bugün: en çok iki davet (günün turu > günün brawler'ı > Hız rekoru > albüm); dokununca oyunun modu ayarlanır (ht-mod düz yazı, in-mod JSON), sonra açılır
 {
   const L = [];
