@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bizim Oyunlar</title>
-<meta name="description" content="İlk Notada ve Hayvan Terazisi tek yerde">
+<meta name="description" content="İlk Notada, Hayvan Terazisi, Brawler Kim? ve Kim Daha Yakın? tek yerde">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="icon" href="ikon-192.png">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Giriş: iki oyun kartı (simge, ad, kısa tanım, bu telefondaki puanlar), ana ekrana ekleme. İlk Notada'nın pembe/lila tonları ve sticker'ları */
+/* Giriş: oyun kartları yan yana (telefonda 2, geniş ekranda 4 sütun; simge, ad, kısa tanım, bu telefondaki puanlar), ana ekrana ekleme. İlk Notada'nın pembe/lila tonları ve sticker'ları */
 :root {
   --zemin: #f6f3fb; --kart: #ffffff; --kart-2: #f2eef8; --cizgi: #e2dbee; --murekkep: #1b1626; --soluk: #696277;
   --vurgu: #e8467b; --vurgu-y: #fde3ec; --mor: #6d4fe6; --mor-y: #e9e3ff; --ana: #1b1626; --ana-metin: #ffffff;
@@ -34,21 +34,28 @@ body { margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--murekkep);
   -webkit-tap-highlight-color: transparent; background-color: var(--zemin);
   /* hafif sticker deseni: pati, nota, terazi, kalp */
   background: radial-gradient(110% 55% at 50% -10%, var(--mor-y), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23e8467b' fill-opacity='.08'%3E%3Cg transform='rotate(-16 40 46)'%3E%3Cellipse cx='40' cy='52' rx='10' ry='8.5'/%3E%3Ccircle cx='28' cy='39' r='4.5'/%3E%3Ccircle cx='36' cy='33' r='4.5'/%3E%3Ccircle cx='45' cy='33' r='4.5'/%3E%3Ccircle cx='52' cy='40' r='4.5'/%3E%3C/g%3E%3Cpath d='M168 172c-6-6-16-9-16-18a8 8 0 0 1 16-3a8 8 0 0 1 16 3c0 9-10 12-16 18z'/%3E%3C/g%3E%3Cg fill='%236d4fe6' fill-opacity='.09'%3E%3Ccircle cx='150' cy='66' r='7'/%3E%3Crect x='155' y='30' width='3' height='37'/%3E%3Cpath d='M158 30c8 3 12 9 10 17c-2-5-6-8-10-8z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23b5842a' stroke-opacity='.13' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M60 140v34M48 176h24M42 146h36M42 146l-6 13M42 146l6 13M78 146l-6 13M78 146l6 13'/%3E%3Cpath d='M34 159a8 5 0 0 0 16 0M70 159a8 5 0 0 0 16 0'/%3E%3C/g%3E%3C/svg%3E"), var(--zemin); }
-.sayfa { max-width: 560px; margin: 0 auto; display: grid; gap: 16px;
+.sayfa { max-width: 1040px; margin: 0 auto; display: grid; gap: 16px;
   padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(32px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 header { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 0; }
 header img { width: 52px; height: 52px; border-radius: 16px; box-shadow: var(--golge); }
 h1 { margin: 0; font: 800 1.55rem/1.05 var(--fb); letter-spacing: -.02em; }
 h1 small { display: block; margin-top: 5px; font: 500 .8rem/1.2 var(--f); color: var(--soluk); letter-spacing: .02em; }
-.oyun { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 16px; border-radius: 24px;
-  background: var(--kart); border: 1px solid var(--cizgi); box-shadow: var(--golge); color: inherit; text-decoration: none; transition: transform .15s; }
+.oyunlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 880px) { .oyunlar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } #davetler { grid-template-columns: 1fr 1fr; } }
+/* her kartın kendi rengi (--c): üstte renk ışıması, simge gölgesi, Oyna düğmesi */
+.oyun { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 14px 14px; border-radius: 24px; color: inherit; text-decoration: none;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 20%, var(--kart)) 0%, var(--kart) 52%); border: 1px solid var(--cizgi); box-shadow: var(--golge);
+  transition: transform .2s, box-shadow .2s; }
 .oyun:active { transform: scale(.98); }
+@media (hover: hover) { .oyun:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(27, 22, 38, .08), 0 22px 40px -18px color-mix(in srgb, var(--c) 70%, transparent); } }
 .oyun:focus-visible, button:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 3px; }
-.oyun img { width: 72px; height: 72px; border-radius: 20px; }
-.oyun h2 { margin: 0; font: 800 1.15rem/1.2 var(--fb); letter-spacing: -.01em; }
-.oyun p { margin: 3px 0 0; font-size: .88rem; color: var(--soluk); }
-.cipler { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
-.cipler li { padding: 3px 10px; border-radius: 999px; background: var(--kart-2); font-size: .78rem; font-weight: 700; }
+.oyun img { width: 68px; height: 68px; border-radius: 20px; margin-bottom: 8px; box-shadow: 0 10px 20px -10px var(--c); }
+.oyun h2 { margin: 0; font: 800 1.02rem/1.2 var(--fb); letter-spacing: -.01em; }
+.oyun p { margin: 2px 0 0; font-size: .82rem; line-height: 1.4; color: var(--soluk); }
+.oyna { margin-top: auto; align-self: flex-start; padding: 7px 14px; border-radius: 999px; background: var(--c); color: #fff; font-weight: 700; font-size: .84rem; }
+.oyna-bos { flex: 1; min-height: 12px; }
+.cipler { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0; padding: 0; list-style: none; }
+.cipler li { padding: 3px 9px; border-radius: 999px; background: var(--kart-2); font-size: .74rem; font-weight: 700; }
 .cipler li.davet { background: var(--vurgu-y); color: var(--vurgu); }
 .ok { font: 800 1.4rem var(--fb); color: var(--vurgu); }
 /* Albüm ilerlemesi: yazı + dolan çubuk */
@@ -71,7 +78,7 @@ button { font: 700 1rem var(--f); border: 0; border-radius: 14px; min-height: 48
 /* Sticker: emoji, beyaz kesim kenarı + gölge, eğik; dokunuşu engellemez */
 .st { position: absolute; z-index: 2; pointer-events: none; user-select: none; line-height: 1; font-size: var(--b, 1.8rem); rotate: var(--r, -8deg);
   filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 5px 6px rgba(40, 20, 60, .3)); }
-@media (prefers-reduced-motion: reduce) { .oyun { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .oyun { transition: none; } .oyun:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -88,32 +95,32 @@ button { font: 700 1rem var(--f); border: 0; border-radius: 14px; min-height: 48
     <span class="st" aria-hidden="true" style="--b:1.5rem;--r:12deg;top:-12px;right:14px">🌸</span>
   </section>
 
-  <a class="oyun" href="/ilk-notada/">
-    <img src="/ilk-notada/ikon-192.png" alt="" width="72" height="72">
-    <div><h2>İlk Notada</h2><p>Şarkıyı ilk notadan bil · Dinle, Sözsüz, Söz, Hız</p><ul class="cipler" id="inCip"></ul><div class="ilerleme" id="inAlbum" hidden></div></div>
-    <span class="ok" aria-hidden="true">→</span>
-    <span class="st" aria-hidden="true" style="--b:1.7rem;--r:12deg;top:-14px;right:-8px">🎧</span>
-  </a>
-  <a class="oyun" href="/hayvan-terazisi/">
-    <img src="/hayvan-terazisi/ikon-192.png" alt="" width="72" height="72">
-    <div><h2>Hayvan Terazisi</h2><p>Kaç tanesi dengeler? · Sırala, Günün turu, Karşılıklı</p><ul class="cipler" id="htCip"></ul><div class="ilerleme" id="htAlbum" hidden></div></div>
-    <span class="ok" aria-hidden="true">→</span>
-    <span class="st" aria-hidden="true" style="--b:1.7rem;--r:-12deg;bottom:-14px;left:-8px">🐱</span>
-  </a>
-
-  <a class="oyun" href="/brawler-kim/">
-    <img src="/brawler-kim/ikon-192.png" alt="" width="72" height="72">
-    <div><h2>Brawler Kim?</h2><p>Gizli brawler'ı bul · Klasik, Görsel, Yetenek, Replik, Pin</p><ul class="cipler" id="bkCip"></ul><div class="ilerleme" id="bkAlbum" hidden></div></div>
-    <span class="ok" aria-hidden="true">→</span>
-    <span class="st" aria-hidden="true" style="--b:1.7rem;--r:12deg;top:-14px;right:-8px">⭐</span>
-  </a>
-
-  <a class="oyun" href="/kim-daha-yakin/">
-    <img src="/kim-daha-yakin/ikon-192.png" alt="" width="72" height="72">
-    <div><h2>Kim Daha Yakın?</h2><p>Saçma sorular, iki telefon · en yakın tahmin kazanır</p></div>
-    <span class="ok" aria-hidden="true">→</span>
-    <span class="st" aria-hidden="true" style="--b:1.7rem;--r:-10deg;bottom:-14px;left:-8px">🔥</span>
-  </a>
+  <main class="oyunlar">
+    <a class="oyun" href="/ilk-notada/" style="--c:#e8467b">
+      <img src="/ilk-notada/ikon-192.png" alt="" width="68" height="68">
+      <h2>İlk Notada</h2><p>Şarkıyı ilk notadan bil · Dinle, Sözsüz, Söz, Hız</p><ul class="cipler" id="inCip"></ul><div class="ilerleme" id="inAlbum" hidden></div>
+      <span class="oyna-bos"></span><span class="oyna">Oyna →</span>
+      <span class="st" aria-hidden="true" style="--b:1.7rem;--r:12deg;top:-12px;right:-6px">🎧</span>
+    </a>
+    <a class="oyun" href="/hayvan-terazisi/" style="--c:#c4922c">
+      <img src="/hayvan-terazisi/ikon-192.png" alt="" width="68" height="68">
+      <h2>Hayvan Terazisi</h2><p>Kaç tanesi dengeler? · Sırala, Günün turu, Karşılıklı</p><ul class="cipler" id="htCip"></ul><div class="ilerleme" id="htAlbum" hidden></div>
+      <span class="oyna-bos"></span><span class="oyna">Oyna →</span>
+      <span class="st" aria-hidden="true" style="--b:1.7rem;--r:-12deg;top:-12px;right:-6px">🐱</span>
+    </a>
+    <a class="oyun" href="/brawler-kim/" style="--c:#3a5bd9">
+      <img src="/brawler-kim/ikon-192.png" alt="" width="68" height="68">
+      <h2>Brawler Kim?</h2><p>Gizli brawler'ı bul · Klasik, Görsel, Yetenek, Replik, Pin</p><ul class="cipler" id="bkCip"></ul><div class="ilerleme" id="bkAlbum" hidden></div>
+      <span class="oyna-bos"></span><span class="oyna">Oyna →</span>
+      <span class="st" aria-hidden="true" style="--b:1.7rem;--r:12deg;top:-12px;right:-6px">⭐</span>
+    </a>
+    <a class="oyun" href="/kim-daha-yakin/" style="--c:#f26b12">
+      <img src="/kim-daha-yakin/ikon-192.png" alt="" width="68" height="68">
+      <h2>Kim Daha Yakın?</h2><p>Saçma sorular, en yakın tahmin kazanır</p><ul class="cipler" id="kdCip"></ul>
+      <span class="oyna-bos"></span><span class="oyna">Oyna →</span>
+      <span class="st" aria-hidden="true" style="--b:1.7rem;--r:-10deg;top:-12px;right:-6px">🔥</span>
+    </a>
+  </main>
 
   <section class="kur" id="kur">
     <button type="button" id="kurDug" hidden>📲 Ana ekrana ekle</button>
@@ -147,6 +154,7 @@ ilerleme("htAlbum", "📚 Hayvan albümü", Object.keys(oku("ht-album") || {}).l
 const bk = oku("bk-istat") || {}, bkGun = Math.floor((Date.now() + 3 * 3600e3) / 864e5), bkBitti = bk.sonGun === bkGun;
 cipler("bkCip", [...(bk.oyun ? [["", `⭐ ${SAYI.format(bk.oyun)} brawler`]] : []), ...(bk.seri && bk.sonGun >= bkGun - 1 ? [["", `🔥 ${bk.seri} gün seri`]] : []),
   bkBitti ? ["", "📅 Günün brawler'ı ✓"] : ["davet", "📅 Günün brawler'ı seni bekliyor"]]);
+cipler("kdCip", [["davet", "👥 İki telefonla"]]);
 ilerleme("bkAlbum", "🗂 Koleksiyon", Object.keys(oku("bk-album") || {}).length, +oku("bk-toplam") || 0);
 // Bugün: en çok iki davet (günün turu > günün brawler'ı > Hız rekoru > albüm); dokununca oyunun modu ayarlanır (ht-mod düz yazı, in-mod JSON), sonra açılır
 {
