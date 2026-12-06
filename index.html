@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bizim Oyunlar</title>
-<meta name="description" content="İlk Notada, Hayvan Terazisi, Brawler Kim? ve Kim Daha Yakın? tek yerde">
+<meta name="description" content="İlk Notada, Hayvan Terazisi, Brawler Kim?, Kim Daha Yakın? ve O mu Bu mu? tek yerde">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="icon" href="ikon-192.png">
@@ -120,6 +120,12 @@ button { font: 700 1rem var(--f); border: 0; border-radius: 14px; min-height: 48
       <span class="oyna-bos"></span><span class="oyna">Oyna →</span>
       <span class="st" aria-hidden="true" style="--b:1.7rem;--r:-10deg;top:-12px;right:-6px">🔥</span>
     </a>
+    <a class="oyun" href="/o-mu-bu-mu/" style="--c:#f26b12">
+      <img src="/o-mu-bu-mu/ikon-192.png" alt="" width="68" height="68">
+      <h2>O mu Bu mu?</h2><p>32'li, 64'lü eleme · Abur cubur, tatlı, yemek, hayvan, brawler</p><ul class="cipler" id="ombCip"></ul>
+      <span class="oyna-bos"></span><span class="oyna">Oyna →</span>
+      <span class="st" aria-hidden="true" style="--b:1.7rem;--r:12deg;top:-12px;right:-6px">🏆</span>
+    </a>
   </main>
 
   <section class="kur" id="kur">
@@ -155,6 +161,9 @@ const bk = oku("bk-istat") || {}, bkGun = Math.floor((Date.now() + 3 * 3600e3) /
 cipler("bkCip", [...(bk.oyun ? [["", `⭐ ${SAYI.format(bk.oyun)} brawler`]] : []), ...(bk.seri && bk.sonGun >= bkGun - 1 ? [["", `🔥 ${bk.seri} gün seri`]] : []),
   bkBitti ? ["", "📅 Günün brawler'ı ✓"] : ["davet", "📅 Günün brawler'ı seni bekliyor"]]);
 cipler("kdCip", [["davet", "👥 İki telefonla"]]);
+// O mu Bu mu?: omb-sayi = biten turnuva, omb-son = son şampiyon {tema, ad}
+{ const n = +oku("omb-sayi") || 0, son = oku("omb-son");
+  cipler("ombCip", n ? [["", `🏆 ${SAYI.format(n)} turnuva`], ...(son && son.ad ? [["", `👑 ${son.ad.replace(/[&<>"]/g, "")}`]] : [])] : [["davet", "Henüz oynamadın 🍫"]]); }
 ilerleme("bkAlbum", "🗂 Koleksiyon", Object.keys(oku("bk-album") || {}).length, +oku("bk-toplam") || 0);
 // Bugün: en çok iki davet (günün turu > günün brawler'ı > Hız rekoru > albüm); dokununca oyunun modu ayarlanır (ht-mod düz yazı, in-mod JSON), sonra açılır
 {

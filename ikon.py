@@ -1,4 +1,4 @@
-"""Sitelerin ana ekran simgeleri (PWA): İlk Notada (plak), Hayvan Terazisi (pirinç terazi), Bizim Oyunlar (kalp), Brawler Kim? (soru), Kim Daha Yakın? (hedef).
+"""Sitelerin ana ekran simgeleri (PWA): İlk Notada (plak), Hayvan Terazisi (pirinç terazi), Bizim Oyunlar (kalp), Brawler Kim? (soru), Kim Daha Yakın? (hedef), O mu Bu mu? (vs).
 Her biri 1024 px'te çizilip küçültülür (yumuşak kenar); içerik ortadaki %62'de (Android'in yuvarlak/maskeli kırpması kesmesin).
 Çıktı: ikon-512.png, ikon-192.png, ikon-180.png (iPhone) → ../sarki_oyunu/web, ../hayvan_terazisi/web, bu klasör, ../brawl_oyunu/web, ../yakin_oyunu/web.
 Kullanım: python -I ikon.py"""
@@ -99,9 +99,22 @@ def hedef():  # Kim Daha Yakın?: deniz zemini, kum/turuncu halkalı hedef tahta
     return img
 
 
+def vs():  # O mu Bu mu?: çapraz bölünmüş pembe/turuncu zemin, ortada beyaz "VS" rozeti
+    from PIL import ImageFont
+    img = Image.new("RGB", (S, S), "#f26b12")
+    d = ImageDraw.Draw(img)
+    d.polygon([(0, 0), (S, 0), (0, S)], fill="#e8467b")
+    daire(d, S / 2, S / 2 + 18, 0.27 * S, "#22161b")
+    daire(d, S / 2, S / 2, 0.27 * S, "#ffffff")
+    f = ImageFont.truetype("C:/Windows/Fonts/ariblk.ttf", 230)
+    d.text((S / 2, S / 2 + 6), "VS", font=f, fill="#22161b", anchor="mm")
+    return img
+
+
 if __name__ == "__main__":
     kaydet(plak(), os.path.join(K, "..", "sarki_oyunu", "web"))
     kaydet(terazi(), os.path.join(K, "..", "hayvan_terazisi", "web"))
     kaydet(kalp(), K)
     kaydet(soru(), os.path.join(K, "..", "brawl_oyunu", "web"))
     kaydet(hedef(), os.path.join(K, "..", "yakin_oyunu", "web"))
+    kaydet(vs(), os.path.join(K, "..", "omubumu_oyunu", "web"))
